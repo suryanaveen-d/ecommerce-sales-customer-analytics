@@ -50,3 +50,29 @@ def test_exports_and_customer_reconciliation(generated):
     assert rfm.frequency.sum() == metrics["eligible_orders"]
     assert rfm.frequency.gt(1).mean() == pytest.approx(metrics["repeat_rate"])
     assert len(list((ROOT / "outputs/charts").glob("*.png"))) == 10
+
+
+def test_retention_against_sqlite(generated):
+    database, metrics = generated
+    start, end = metrics["growth_start"], metrics["growth_end_exclusive"]
+    with closing(sqlite3.connect(database)) as db:
+        expected = db.execute("""
+          SELECT SUBSTR(h.first_purchase, 1, 7) AS cohort, s.month,
+                 COUNT(DISTINCT s.customer_unique_id)
+          FROM sales_orders s JOIN historical_customers h USING (customer_unique_id)
+          WHERE h.first_purchase >= ? AND s.purchase_date < ?
+          GROUP BY cohort, s.month
+        """, (start, end)).fetchall()
+    counts = pd.read_csv(ROOT / "outputs/analysis/cohort_counts.csv", index_col="cohort")
+    rates = pd.read_csv(ROOT / "outputs/analysis/cohort_retention.csv", index_col="cohort")
+    expected_by_month = {(cohort, month): buyers for cohort, month, buyers in expected}
+    assert set(counts.index) == {cohort for cohort, _, _ in expected}
+    for cohort, row in counts.iterrows():
+        for age, buyers in row.items():
+            month = str(pd.Period(cohort, freq="M") + int(age))
+            rate = rates.loc[cohort, age]
+            if month < end[:7]:
+                assert buyers == expected_by_month.get((cohort, month), 0)
+                assert rate == pytest.approx(buyers / row["0"])
+            else:
+                assert pd.isna(buyers) and pd.isna(rate)

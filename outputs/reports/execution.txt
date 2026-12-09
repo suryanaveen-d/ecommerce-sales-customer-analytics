@@ -1,6 +1,6 @@
-Pytest output (progress and terminal summary)
-............                                                             [100%]
-12 passed, 1 warning in 21.51s
+Final audit Pytest output
+.............                                                            [100%]
+13 passed in 21.10s
 
 Notebook execution output
 Executed 01_data_exploration.ipynb
@@ -39,3 +39,9 @@ Pipeline terminal output
   },
   "python_sql_reconciliation": "passed"
 }
+
+Fresh mirror download matched all 9 recorded SHA-256 hashes.
+
+Independent full build matched 10 processed files and 59 pipeline outputs byte for byte.
+
+Independent SQLite checks matched the headline metrics and 254 observable cohort cells.

@@ -25,7 +25,7 @@ Use 16:9 pages, a page navigator across the top, and a consistent report grid. U
 |---|---|
 | Executive overview | Cards for Revenue, Orders Count, Average Order Value, Active Customers and Repeat Purchase Rate. Line by Date.month for Revenue. |
 | Sales performance | Separate lines for Revenue and Orders Count by month. Full-Month Revenue Growth column chart with no-data dates disabled. Category bar by Revenue, plus a product detail table with Units and Revenue. |
-| Customer analytics | Cards for Active, One-Time and Repeat Customers. Segment and snapshot-frequency bars with Active Customers. Historical Spend per Active Buyer by segment. |
+| Customer analytics | Cards for Active, One-Time and Repeat Customers. Use Date.month for a stacked column chart of Newly Observed Buyers and Returning Buyers. Use Active Customers for segment and snapshot-frequency bars. Historical Spend per Active Buyer by segment. |
 | Regional performance | State and city ranked bars for Revenue. State-by-city matrix with Orders Count, Revenue and Active Customers. Use state plus city together to distinguish same-named cities. |
 | Product and payment | Top-10 product bar by Units, category bar with Category Revenue Share, payment method bar by Reported Payment Value and installment table with Payment Records and Payment Order Reach. |
 
@@ -35,4 +35,5 @@ Use 16:9 pages, a page navigator across the top, and a consistent report grid. U
 2. Check August 2018 against the SQL growth output and confirm growth is blank for partial month selections. September 2018 is outside the growth window because it follows the last month with delivered activity.
 3. Select São Paulo state and compare to the generated state query. Select a category and compare its revenue to the category result. Payment visuals should stay scoped to date and geography.
 4. Confirm the historical RFM segment labels are unchanged across date selections while Active Customers within each segment responds to filters.
-5. Save as `dashboard/powerbi_dashboard.pbix`. Capture authentic Power BI screenshots after these checks. Keep the PBIX local if it embeds Olist data.
+5. With date, product and region filters cleared, compare the monthly new and returning counts against `outputs/sql/monthly_activity.csv`. One-Time Customers uses observed order frequency in the visible selection. Newly Observed Buyers uses first eligible purchase month.
+6. Save as `dashboard/powerbi_dashboard.pbix`. Capture authentic Power BI screenshots after these checks. Keep the PBIX local if it embeds Olist data.

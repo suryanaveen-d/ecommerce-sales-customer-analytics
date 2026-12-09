@@ -22,9 +22,13 @@ def charts(path, summary, rfm, rates):
 
     for name, field, title in [("monthly", "month", "Monthly merchandise revenue"),
                                 ("daily", "purchase_date", "Daily merchandise revenue")]:
-        frame = summary[name]
+        frame = summary[name].set_index(field)
+        revenue = frame.revenue_cents
+        if name == "daily":
+            dates = pd.date_range(revenue.index.min(), revenue.index.max(), freq="D")
+            revenue = revenue.reindex(dates, fill_value=0)
         fig, ax = plt.subplots(figsize=(10, 4))
-        ax.plot(pd.to_datetime(frame[field]), frame.revenue_cents / 100, color=BLUE,
+        ax.plot(pd.to_datetime(revenue.index), revenue / 100, color=BLUE,
                 linewidth=2 if name == "monthly" else 1)
         ax.set(title=title, xlabel="Purchase date", ylabel="Merchandise revenue (BRL)")
         ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
@@ -61,9 +65,16 @@ def charts(path, summary, rfm, rates):
 
     if not rates.empty:
         fig, ax = plt.subplots(figsize=(12, 7))
-        shown = rates.iloc[:, :13] * 100
-        sns.heatmap(shown, ax=ax, cmap="YlGnBu", vmin=0, vmax=max(3, shown.iloc[:, 1:].max().max()),
-                    annot=True, fmt=".1f", annot_kws={"size": 7}, cbar_kws={"label": "Active cohort (%)"})
+        # Month zero is always 100%. Show subsequent activity at a scale
+        # that distinguishes sub-percent rates and preserve exact cell labels.
+        shown = rates.iloc[:, 1:13] * 100
+        if shown.shape[1] == 0:
+            plt.close(fig)
+            return
+        sns.heatmap(shown, ax=ax, cmap="YlGnBu", vmin=0, vmax=1,
+                    annot=True, fmt=".2f", annot_kws={"size": 7},
+                    cbar_kws={"label": "Active cohort (%)", "extend": "max"})
+        ax.grid(False)
         ax.set(title="Monthly customer retention", xlabel="Months since first eligible purchase",
                ylabel="First purchase month")
         save(fig, "retention")

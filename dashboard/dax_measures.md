@@ -33,6 +33,20 @@ Repeat Purchase Rate = DIVIDE(COALESCE([Repeat Customers], 0), [Active Customers
 
 One-Time Customers = [Active Customers] - COALESCE([Repeat Customers], 0)
 
+Newly Observed Buyers =
+VAR MonthLabel = SELECTEDVALUE('Date'[month])
+VAR MonthStart = DATE(YEAR(MIN('Date'[purchase_date])), MONTH(MIN('Date'[purchase_date])), 1)
+VAR NextMonth = EDATE(MonthStart, 1)
+RETURN
+    IF(NOT ISBLANK(MonthLabel),
+        CALCULATE([Active Customers],
+            KEEPFILTERS(Customers[first_purchase] >= MonthStart),
+            KEEPFILTERS(Customers[first_purchase] < NextMonth)))
+
+Returning Buyers =
+IF(HASONEVALUE('Date'[month]),
+    [Active Customers] - COALESCE([Newly Observed Buyers], 0))
+
 Reported Payment Value =
 IF(NOT ISCROSSFILTERED(Products[product_id]), DIVIDE(SUM(Payments[payment_cents]), 100))
 
@@ -75,4 +89,4 @@ RETURN IF(NOT ISBLANK(MonthLabel) && IsFullMonth && PreviousIsComplete && Previo
     DIVIDE(COALESCE([Revenue], 0) - PreviousRevenue, PreviousRevenue))
 ```
 
-**Filter semantics.** Product selection limits merchandise to the selected lines and counts distinct orders containing those lines. AOV uses selected merchandise per matching order. Repeat Purchase Rate uses qualifying orders within the visible context. On the customer page, segment and frequency bars use snapshot attributes with the Active Customers measure. Historical Spend per Active Buyer uses full-history spend for that currently visible group. Payments are whole-order tender records. Disable category/product slicer and visual interactions on payment visuals; the guard also blanks the measures under a product filter. Distinct customer and order totals can be smaller than sums of displayed groups.
+**Filter semantics.** Product selection limits merchandise to the selected lines and counts distinct orders containing those lines. AOV uses selected merchandise per matching order. Repeat Purchase Rate uses qualifying orders within the visible context. Newly Observed Buyers and Returning Buyers are defined per purchase month using the buyer's first observed eligible purchase across the full extract. On a category-filtered chart, each measure counts the corresponding buyers who are active in that category. Monthly activity counts cannot be summed to get a distinct buyer total. On the customer page, segment and frequency bars use snapshot attributes with the Active Customers measure. Historical Spend per Active Buyer uses full-history spend for that currently visible group. Payments are whole-order tender records. Disable category/product slicer and visual interactions on payment visuals; the guard also blanks the measures under a product filter. Distinct customer and order totals can be smaller than sums of displayed groups.

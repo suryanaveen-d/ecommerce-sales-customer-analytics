@@ -47,3 +47,5 @@ Apply segment rules in priority order. The first match wins. Score bands and seg
 7. **Lost Customers** comprise all remaining buyers.
 
 For cohorts, use first eligible month after the excluded boundary and distinct buyers per subsequent month. Keep boundary-cohort customers out of subsequent enrollment. Divide by cohort size at age zero. Visible months without activity are zeros, and unobservable future cells are blank. Retention here captures activity in each month and does not require consecutive activity. Purchase histories are subject to left and right censoring and can include same-day repeats.
+
+The heatmap displays months 1–12 on a color scale capped at 1%. Labels show observed percentages, including values above the color cap. The cohort exports retain month zero and all available ages.

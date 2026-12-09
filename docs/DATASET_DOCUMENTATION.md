@@ -4,6 +4,8 @@ Olist published the **Brazilian E-Commerce Public Dataset by Olist**, an anonymi
 
 The mirror identifies the dataset license as CC BY-NC-SA 4.0. Attribute Olist and the original listing, disclose changes, use the data under the noncommercial condition and apply the same license when sharing adaptations. The repository's MIT license applies to project code. Derived published analysis artifacts are attributed to Olist and provided under CC BY-NC-SA 4.0 to the extent they are adaptations. [CC BY-NC-SA 4.0 terms](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
+At final audit, a fresh download from the pinned revision matched all nine recorded SHA-256 values. The mirror publishes the full CC BY-NC-SA 4.0 text and attributes the CSVs to Olist. Kaggle remained inaccessible from Cloud, so publisher-file equivalence rests on the mirror's statement. The repository carries source code and aggregate reporting outputs. Raw and cleaned CSVs, SQLite, customer-level exports and PBIX files remain local. [Pinned source license](https://github.com/labzinho/dataset-olist/blob/6e7f3d9b614655007f94dda9063ac3d5fb14fed9/LICENSE)
+
 | Logical table | Raw rows | Grain/key |
 |---|---:|---|
 | customers | 99,441 | Order-specific customer ID |
