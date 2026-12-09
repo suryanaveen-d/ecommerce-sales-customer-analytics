@@ -1,0 +1,41 @@
+Pytest output (progress and terminal summary)
+............                                                             [100%]
+12 passed, 1 warning in 21.51s
+
+Notebook execution output
+Executed 01_data_exploration.ipynb
+Executed 02_data_cleaning.ipynb
+Executed 03_sales_analysis.ipynb
+Executed 04_customer_analysis.ipynb
+
+Pipeline terminal output
+{
+  "sales_start": "2016-09-15",
+  "sales_end": "2018-08-29",
+  "growth_start": "2016-10-01",
+  "growth_end_exclusive": "2018-09-01",
+  "rfm_snapshot": "2018-10-18",
+  "orders_all_statuses": 99441,
+  "eligible_orders": 96478,
+  "item_lines": 110197,
+  "customers": 93358,
+  "repeat_customers": 2801,
+  "one_time_customers": 90557,
+  "repeat_rate": 0.03000278497825575,
+  "revenue_cents": 1322149811,
+  "freight_cents": 219827564,
+  "payment_cents": 1542246177,
+  "average_order_brl": 137.0415857501192,
+  "average_items_per_order": 1.1421982213561641,
+  "average_customer_spend_brl": 141.62147978748473,
+  "sql_queries_executed": 27,
+  "bi_csv_rows": {
+    "Date": 1096,
+    "Orders": 96478,
+    "Items": 110197,
+    "Payments": 100756,
+    "Products": 32216,
+    "Customers": 93358
+  },
+  "python_sql_reconciliation": "passed"
+}
