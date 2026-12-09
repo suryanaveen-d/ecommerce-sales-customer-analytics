@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Olist e-commerce sales, products, repeat buying, and delivery geography.">
+  <meta name="color-scheme" content="light dark">
+  <title>Commerce Analytics · Olist</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/chart.umd.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Commerce<small>Analytics workspace</small></span>
+      </a>
+      <nav aria-label="Dashboard pages">
+        <a href="#overview"><span aria-hidden="true">▦</span> Overview</a>
+        <a href="#sales"><span aria-hidden="true">⌁</span> Sales</a>
+        <a href="#products"><span aria-hidden="true">◇</span> Products</a>
+        <a href="#customers"><span aria-hidden="true">◎</span> Customers</a>
+        <a href="#regions"><span aria-hidden="true">⌖</span> Regions</a>
+        <a class="method-link" href="#methodology"><span aria-hidden="true">ⓘ</span> Data &amp; methodology</a>
+      </nav>
+      <div class="workspace-source"><span class="status-dot"></span><span>Olist marketplace<small>Brazil · historical extract</small></span></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><button id="menu" class="icon-button mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">☰</button><span>Workspace</span><span class="slash" aria-hidden="true">/</span><strong id="crumb">Overview</strong></div>
+        <button id="theme" class="theme-button" type="button" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-text">Dark mode</span></button>
+      </header>
+      <main id="main" tabindex="-1" aria-busy="true">
+        <div id="view"><div class="state-box" role="status">Loading analytics…</div></div>
+        <noscript><p class="state-box">Enable JavaScript to load the dashboard.</p></noscript>
+        <footer><span>Commerce Analytics</span><a href="#methodology">Data &amp; methodology <span aria-hidden="true">→</span></a></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

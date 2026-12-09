@@ -48,6 +48,10 @@ On Windows PowerShell, activate with `.\.venv\Scripts\Activate.ps1`. If the mirr
 
 São Paulo state accounted for 38.33% of merchandise sales. Health & beauty led revenue by category. Across cohorts with an observable next month, 421 of 87,213 buyers returned that month. [Business insights](docs/BUSINESS_INSIGHTS.md)
 
+## Browser dashboard
+
+The interactive static dashboard includes Overview, Sales, Products, Customers, Regions and data methodology. From the repository root, run `python -m http.server 3000 --bind 127.0.0.1 --directory website` and open `http://127.0.0.1:3000/` on that machine. The committed aggregate snapshot and bundled Chart.js support a static preview without running the analytics pipeline. [Website guide](website/README.md)
+
 ## Power BI
 
 The Cloud run generated and validated six Power BI-compatible CSVs. Windows Power BI Desktop is required to build the interactive report, test DAX and slicers in the application, and save a PBIX. [Dashboard guide](dashboard/README.md)
